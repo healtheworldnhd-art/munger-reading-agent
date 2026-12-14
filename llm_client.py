@@ -317,3 +317,83 @@ Trả về JSON đúng cấu trúc:
 }}
 """
         return self._call_json(self.model_deep, prompt)
+
+    def recommend_reading_roadmap(
+        self,
+        profile: Dict[str, Any],
+        mental_models: list,
+        recent_errors: list,
+        custom_goal: str = "",
+    ) -> Dict[str, Any]:
+        """Gọi MODEL_DEEP phân tích năng lực hiện tại và thiết kế lộ trình 3 cuốn sách tối ưu."""
+        if self.mock:
+            return {
+                "phan_tich_nang_luc": (
+                    "Bạn đang ở Tầng 1, có nền quan sát tốt nhưng cần bù gấp hai trụ cột "
+                    "Tâm lý động cơ và Xác suất ứng dụng trước khi đọc sách học thuật nặng."
+                ),
+                "lo_trinh": [
+                    {
+                        "thu_tu": 1,
+                        "ten_sach": "The Great Mental Models, Vol. 1: General Thinking Concepts",
+                        "tac_gia": "Shane Parrish",
+                        "tru_cot": "tu_duy_he_thong_va_inversion",
+                        "do_kho": "2/5 (Vừa tầm)",
+                        "ly_do_phu_hop": "Xây khung xương 9 mô hình tư duy gốc với ngôn ngữ sáng rõ, dễ chuyển từ nghe podcast sang tự đọc sâu.",
+                        "cach_tim_sach": "Tìm bản EPUB/Kindle trên fs.blog hoặc Amazon/Google Books.",
+                    },
+                    {
+                        "thu_tu": 2,
+                        "ten_sach": "Influence: The Psychology of Persuasion",
+                        "tac_gia": "Robert Cialdini",
+                        "tru_cot": "tam_ly_hanh_vi_va_dong_co",
+                        "do_kho": "3/5 (Tăng nhẹ)",
+                        "ly_do_phu_hop": "Cuốn sách Charlie Munger đánh giá cao nhất để vá lỗ hổng về thiên kiến động cơ và tâm lý hành vi.",
+                        "cach_tim_sach": "Tìm bản EPUB/PDF chính thức (bản Revised and Expanded).",
+                    },
+                    {
+                        "thu_tu": 3,
+                        "ten_sach": "Thinking in Bets",
+                        "tac_gia": "Annie Duke",
+                        "tru_cot": "xac_suat_va_tu_duy_dinh_luong",
+                        "do_kho": "3/5 (Tăng nhẹ)",
+                        "ly_do_phu_hop": "Nhập môn tư duy xác suất và tỷ lệ nền (Base Rate) qua tình huống thực tế, không ngập công thức toán.",
+                        "cach_tim_sach": "Tìm bản EPUB trên Google Books / Kindle.",
+                    },
+                ],
+                "sach_mien_phi_kinh_dien": "Gợi ý đọc thêm miễn phí (Public Domain trên standardebooks.org): Meditations (Marcus Aurelius) hoặc Poor Richard's Almanack.",
+            }
+
+        prompt = f"""
+Bạn là Cố vấn Lộ trình Tự Đọc theo triết lý Charlie Munger (Vùng phát triển gần: chọn sách khó hơn năng lực hiện tại 15-20%).
+Hồ sơ năng lực hiện tại:
+{json.dumps(profile, ensure_ascii=False)}
+
+Mô hình tư duy đã có ({len(mental_models)}):
+{json.dumps(mental_models[:10], ensure_ascii=False)}
+
+Lỗ hổng tư duy gần đây:
+{json.dumps(recent_errors[:8], ensure_ascii=False)}
+
+Yêu cầu/Chủ đề ưu tiên mới của người đọc (nếu có): "{custom_goal}"
+
+Hãy thiết kế lộ trình 3 cuốn sách tối ưu nhất (xếp theo bậc thang tăng dần), ưu tiên bản gốc tiếng Anh chất lượng cao và nêu rõ nơi tìm mua/tải hợp pháp (kèm 1 gợi ý sách kinh điển miễn phí trên Standard Ebooks / Project Gutenberg nếu phù hợp).
+
+Trả về JSON đúng cấu trúc:
+{{
+  "phan_tich_nang_luc": "2-3 câu phân tích điểm mạnh và lỗ hổng cần vá lúc này",
+  "lo_trinh": [
+    {{
+      "thu_tu": 1,
+      "ten_sach": "...",
+      "tac_gia": "...",
+      "tru_cot": "tu_duy_he_thong_va_inversion",
+      "do_kho": "2/5",
+      "ly_do_phu_hop": "...",
+      "cach_tim_sach": "..."
+    }}
+  ],
+  "sach_mien_phi_kinh_dien": "..."
+}}
+"""
+        return self._call_json(self.model_deep, prompt)
