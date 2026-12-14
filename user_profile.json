@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "muc_tieu": "Xây dựng mạng lưới mô hình tư duy Charlie Munger từ gốc rễ",
+  "tang_nang_luc_chung": 1,
+  "diem_tru_cot": {
+    "tu_duy_he_thong_va_inversion": 2,
+    "tam_ly_hanh_vi_va_dong_co": 1,
+    "xac_suat_va_tu_duy_dinh_luong": 1
+  },
+  "diem_manh": "Trung thực trí tuệ, có nền quan sát sâu, quỹ thời gian tốt (45-60 phút/ngày)",
+  "canh_bao_thiet_ke": "Tránh sách học thuật dày 500-600 trang ngay từ đầu để không bị ngợp",
+  "che_do_doc": "Tầng 1 (chia mảnh 150-350 từ theo đoạn văn, bổ sung kiến thức nền, giữ thuật ngữ gốc)",
+  "thoi_gian_phien_phut": 45,
+  "lo_trinh_sach": [
+    {
+      "thu_tu": 1,
+      "ten_sach": "The Great Mental Models, Vol. 1: General Thinking Concepts",
+      "tac_gia": "Shane Parrish",
+      "tru_cot": "tu_duy_he_thong_va_inversion"
+    },
+    {
+      "thu_tu": 2,
+      "ten_sach": "Influence: The Psychology of Persuasion",
+      "tac_gia": "Robert Cialdini",
+      "tru_cot": "tam_ly_hanh_vi_va_dong_co"
+    },
+    {
+      "thu_tu": 3,
+      "ten_sach": "Thinking in Bets",
+      "tac_gia": "Annie Duke",
+      "tru_cot": "xac_suat_va_tu_duy_dinh_luong"
+    }
+  ]
+}

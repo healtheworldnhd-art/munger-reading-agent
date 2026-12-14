@@ -1,0 +1,13 @@
+CHAPTER 1: The Map is Not the Territory
+
+A map is a reduction of reality, not reality itself. If a map were to represent the territory with total fidelity, it would no longer be a reduction and thus would no longer be useful to us. A map can also be a snapshot of a point in time, representing something that no longer exists. This is important to keep in mind as we think through problems and make better decisions.
+
+When we rely on summaries, dashboards, financial statements, or advice from others, we are using maps. They help us navigate complexity quickly without being overwhelmed by every tree and stone on the ground. However, trouble begins when we forget that the map leaves things out. Important nuances, edge cases, and changing incentives on the ground rarely appear on the neat diagram in front of us.
+
+To use models wisely, we must treat every mental model as a working map. First, we test the map against direct observation whenever stakes are high. Second, we update the map continuously as the territory shifts. Third, we never rely on a single map when multiple disciplines can illuminate blind spots that one perspective hides.
+
+CHAPTER 2: Circle of Competence
+
+When ego and not competence drives what we undertake, we have blind spots. Knowing the perimeter of what you truly understand is far more valuable than the size of the circle itself. Inside your circle, you recognize subtle traps; outside it, you are vulnerable to incentive-caused bias and false confidence.
+
+Building a reliable circle of competence requires intellectual honesty: admitting "I do not know" quickly, studying foundational principles from the ground up, and keeping a written record of past mistakes so you can calibrate your judgment over time.
