@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import CONDITIONAL_SCORE, PASS_SCORE, PROFILE_PATH
-from src.db import (
+from config import CONDITIONAL_SCORE, PASS_SCORE, PROFILE_PATH
+from db import (
     DBConnection,
     get_conn,
     get_recent_errors,
@@ -16,7 +16,7 @@ from src.db import (
     save_profile,
     upsert_glossary,
 )
-from src.llm_client import HybridLLMClient
+from llm_client import HybridLLMClient
 
 
 def determine_adaptive_tier(pretest_percent: float) -> int:

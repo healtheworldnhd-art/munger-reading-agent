@@ -7,11 +7,11 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.config import DEFAULT_SESSION_MINUTES, ROOT_DIR, get_secret
-from src.db import get_conn, init_db, is_cloud_db, load_profile, log_errors
-from src.engine import ReadingEngine
-from src.ingest import ingest_book
-from src.llm_client import HybridLLMClient
+from config import DEFAULT_SESSION_MINUTES, ROOT_DIR, get_secret
+from db import get_conn, init_db, is_cloud_db, load_profile, log_errors
+from engine import ReadingEngine
+from ingest import ingest_book
+from llm_client import HybridLLMClient
 
 st.set_page_config(
     page_title="Munger Reading Agent",
@@ -421,7 +421,7 @@ with tab_ingest:
 
     st.divider()
     if st.button("Nạp sách mẫu 1 chạm (test ngay)", use_container_width=True):
-        sample = ROOT_DIR / "sample_book" / "chapter1_map_territory.txt"
+        sample = ROOT_DIR / "chapter1_map_territory.txt"
         if sample.exists():
             res = ingest_book(
                 sample,

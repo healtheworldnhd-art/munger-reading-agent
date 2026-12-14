@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import DB_PATH, PROFILE_PATH, get_secret
+from config import DB_PATH, PROFILE_PATH, get_secret
 
 INITIAL_MENTAL_MODELS = [
     (

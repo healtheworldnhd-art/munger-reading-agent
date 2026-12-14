@@ -3,7 +3,7 @@
 import json
 from typing import Any, Dict
 
-from src.config import get_secret
+from config import get_secret
 
 
 class HybridLLMClient:

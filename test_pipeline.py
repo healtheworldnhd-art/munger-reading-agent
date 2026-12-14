@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.db import get_conn, init_db, load_profile, match_glossary, match_mental_models
-from src.engine import ReadingEngine, determine_adaptive_tier, evaluate_mastery_gate
-from src.ingest import ingest_book
-from src.llm_client import HybridLLMClient
+from db import get_conn, init_db, load_profile, match_glossary, match_mental_models
+from engine import ReadingEngine, determine_adaptive_tier, evaluate_mastery_gate
+from ingest import ingest_book
+from llm_client import HybridLLMClient
 
 
 class TestCloudReadyAgent(unittest.TestCase):
@@ -16,7 +16,7 @@ class TestCloudReadyAgent(unittest.TestCase):
         self.db_path = Path(self.tmp.name) / "test.db"
         self.profile_path = Path(self.tmp.name) / "profile.json"
         self.profile_path.write_text(
-            Path(__file__).resolve().parent.parent.joinpath("user_profile.json").read_text(encoding="utf-8"),
+            Path(__file__).resolve().parent.joinpath("user_profile.json").read_text(encoding="utf-8"),
             encoding="utf-8",
         )
         init_db(self.db_path)
@@ -29,7 +29,7 @@ class TestCloudReadyAgent(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_full_hybrid_cycle(self):
-        sample = Path(__file__).resolve().parent.parent / "sample_book" / "chapter1_map_territory.txt"
+        sample = Path(__file__).resolve().parent / "chapter1_map_territory.txt"
         res = ingest_book(sample, title="Mental Models Sample", db_path=self.db_path)
         self.assertEqual(res["chapters"], 2)
         book_id = res["book_id"]

@@ -7,8 +7,8 @@ from typing import Dict, List, Optional, Tuple
 
 from bs4 import BeautifulSoup
 
-from src.config import MAX_CHUNK_WORDS, MIN_CHUNK_WORDS
-from src.db import get_conn
+from config import MAX_CHUNK_WORDS, MIN_CHUNK_WORDS
+from db import get_conn
 
 
 def semantic_paragraph_chunk(
